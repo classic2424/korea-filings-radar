@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Filings Radar: Korean stock filings (KOSPI, KOSDAQ, DART) in English</title>
+<meta name="description" content="Verified English JSON from Korean KRX filings: supply contracts of KOSPI and KOSDAQ companies for semiconductor-equipment, power-grid and defense supply-chain order visibility, plus convertible-bond refixing and dilution events.">
+<link rel="canonical" href="https://classic2424.github.io/korea-filings-radar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Korea Filings Radar: Korean stock filings in English">
+<meta property="og:description" content="Supply contracts and convertible-bond dilution events from Korean DART filings, as verified English JSON.">
+<meta property="og:url" content="https://classic2424.github.io/korea-filings-radar/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Korea Filings Radar: Korean supply contracts and convertible-bond events (KOSPI, KOSDAQ)",
+  "description": "English, structured data extracted from Korean stock exchange (KRX) disclosures filed on DART: single sales and supply contracts (amount in KRW, share of revenue, counterparty, contract item, period), contract terminations, and convertible-bond conversion-price refixings, conversions and early redemptions per bond series. Every number is checked against the filing's own tables; corrections are linked to the filings they amend.",
+  "url": "https://classic2424.github.io/korea-filings-radar/",
+  "sameAs": "https://github.com/classic2424/korea-filings-radar",
+  "keywords": ["Korea", "KRX", "KOSPI", "KOSDAQ", "DART", "OpenDART", "stock filings", "supply contracts", "semiconductor equipment", "power grid", "defense", "shipbuilding", "convertible bonds", "CB refixing", "dilution", "alternative data", "event-driven"],
+  "isAccessibleForFree": false,
+  "spatialCoverage": "South Korea",
+  "creator": {"@type": "Organization", "name": "KR Data Labs"},
+  "distribution": [{
+    "@type": "DataDownload",
+    "encodingFormat": "application/json",
+    "contentUrl": "https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart"
+  }]
+}
+</script>
+<style>
+  :root { --ink:#1a1d23; --muted:#5b6270; --line:#e3e6eb; --accent:#1f5fbf; --bg:#fbfbfc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:860px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:2rem; line-height:1.25; margin:0 0 12px; }
+  h2 { font-size:1.3rem; margin:44px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+  p.lead { font-size:1.1rem; color:var(--muted); margin:0 0 24px; }
+  a { color:var(--accent); }
+  .cta { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 8px; }
+  .cta a { padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:600; border:1px solid var(--accent); }
+  .cta a.primary { background:var(--accent); color:#fff; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code, pre { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88rem; }
+  pre { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; }
+  ul { padding-left:20px; }
+  footer { margin-top:48px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Korean stock filings, in English, verified</h1>
+  <p class="lead">Korea Filings Radar turns Korean exchange (KRX) disclosures into clean English JSON: large supply contracts of KOSPI and KOSDAQ companies, and convertible-bond dilution events. The numbers come from the filings' own tables on DART and are checked against them.</p>
+  <div class="cta">
+    <a class="primary" href="https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart/examples/latest-10-korean-filings-quick-test">Try 10 recent filings (max $1.50)</a>
+    <a href="https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart">Live feed on Apify</a>
+    <a href="https://t.me/korea_filings_radar">Free daily digest (Telegram)</a>
+    <a href="https://github.com/classic2424/korea-filings-radar">GitHub</a>
+  </div>
+
+  <h2>Why it exists</h2>
+  <p>Korean listed companies must disclose every large order and every change to their convertible bonds. The filings are in Korean, and the figures that matter (order size, share of revenue, counterparty, the new conversion price) sit in body tables the English DART portal does not translate. Many of these companies are KOSDAQ suppliers to global semiconductor, power-grid, defense and shipbuilding programs.</p>
+
+  <h2>What you get</h2>
+  <table>
+    <tr><th>Event</th><th>Korean filing</th><th>Key fields</th></tr>
+    <tr><td>Supply contract</td><td>단일판매·공급계약체결</td><td>Order amount (KRW), % of revenue, revenue, counterparty, contract item, period</td></tr>
+    <tr><td>Contract termination</td><td>단일판매·공급계약해지</td><td>Terminated amount, reason, link to the original contract</td></tr>
+    <tr><td>CB conversion-price refixing</td><td>전환가액의조정</td><td>Per bond series: price and convertible shares before/after</td></tr>
+    <tr><td>CB conversion</td><td>전환청구권행사</td><td>Shares issued, % of outstanding, unconverted balance per series</td></tr>
+    <tr><td>CB early redemption</td><td>전환사채 만기전 사채취득</td><td>Face value bought back, remaining balance, cancel or resell</td></tr>
+  </table>
+  <p>Every record has the 6-digit KRX ticker, the DART receipt number, the receipt time in Korea time (before or after the 15:30 close), the details of any correction, and quality flags.</p>
+
+  <h2>Example: a KOSDAQ chip-equipment order</h2>
+<pre>{
+  "event_type": "SUPPLY_CONTRACT",
+  "market": "KOSDAQ",
+  "company_name_en": "TES",
+  "stock_code": "095610",
+  "disclosure_date": "2026-11-12",
+  "disclosure_time_kst": "13:40",
+  "contract_details": {
+    "contract_amount_krw": 48080000000,
+    "revenue_ratio_pct": 13.69,
+    "recent_revenue_krw": 351115732341,
+    "counterparty_en": "SK Hynix",
+    "contract_item_en": "Semiconductor manufacturing equipment"
+  },
+  "quality_flags": []
+}</pre>
+  <p>More real records: <a href="https://github.com/classic2424/korea-filings-radar/blob/main/samples/sample_records.json">sample_records.json</a>.</p>
+
+  <h2>How the data is checked</h2>
+  <ul>
+    <li>Only the filing's own tables are read; the AI model never browses the web.</li>
+    <li>A number that does not literally appear in the filing is returned as null, never estimated.</li>
+    <li>Units are converted in code, and amount divided by revenue must reproduce the printed ratio.</li>
+    <li>When a company's own figures contradict each other, the values stay as printed and a quality flag says what does not add up.</li>
+    <li>Corrections, more than half of all supply-contract filings, are linked to the filings they amend, with before/after values.</li>
+  </ul>
+
+  <h2>Ways to use it</h2>
+  <ul>
+    <li><strong>Supply-chain research:</strong> order flow into Korean suppliers of chip equipment, power-grid gear, defense and ships.</li>
+    <li><strong>Event-driven and quant:</strong> order size relative to revenue, filed before or after the Korean close.</li>
+    <li><strong>CB overhang:</strong> how many shares KOSDAQ convertible bonds can still become, series by series.</li>
+    <li><strong>AI agents:</strong> connect Claude, Cursor or any MCP client to <code>https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart</code>.</li>
+  </ul>
+
+  <h2>History 2020–2026</h2>
+  <p>A verified history of these filings since 2020 is in preparation. To be notified, <a href="https://github.com/classic2424/korea-filings-radar/issues">open an issue on GitHub</a>.</p>
+
+  <footer>Data source: OpenDART, Financial Supervisory Service (Korea). Company names and contract items are machine translations; use the ticker and receipt number as identifiers. Not investment advice.</footer>
+</main>
+</body>
+</html>
