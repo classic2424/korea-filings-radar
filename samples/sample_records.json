@@ -1,0 +1,173 @@
+[
+  {
+    "rcept_no": "20261112900396",
+    "event_type": "SUPPLY_CONTRACT",
+    "market": "KOSDAQ",
+    "company_name_en": "TES",
+    "stock_code": "095610",
+    "disclosure_date": "2026-11-12",
+    "disclosure_time_kst": "13:40",
+    "is_amendment": false,
+    "is_voluntary": false,
+    "is_confidential": false,
+    "dart_viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112900396",
+    "contract_details": {
+      "contract_amount_krw": 48080000000,
+      "revenue_ratio_pct": 13.69,
+      "counterparty_en": "SK Hynix",
+      "contract_item_en": "Semiconductor manufacturing equipment",
+      "contract_start_date": "2026-11-11",
+      "contract_end_date": "2027-10-04",
+      "deferral_end_date": null,
+      "recent_revenue_krw": 351115732341
+    },
+    "amendment_details": null,
+    "quality_flags": []
+  },
+  {
+    "rcept_no": "20261102900699",
+    "event_type": "CB_REFIXING",
+    "market": "KOSDAQ",
+    "company_name_en": "LSK iRobot",
+    "stock_code": "091970",
+    "disclosure_date": "2026-11-02",
+    "disclosure_time_kst": "16:21",
+    "is_amendment": false,
+    "is_voluntary": true,
+    "is_confidential": false,
+    "dart_viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102900699",
+    "adjustments": [
+      {
+        "series": "10",
+        "before_price_krw": 3535,
+        "after_price_krw": 2988,
+        "before_shares": 848656,
+        "after_shares": 1004016,
+        "refixing_reason_en": "Adjustment of conversion price due to market price fluctuation"
+      }
+    ],
+    "amendment_details": null,
+    "quality_flags": []
+  },
+  {
+    "rcept_no": "20261103900613",
+    "event_type": "CB_CONVERSION",
+    "market": "KOSDAQ",
+    "company_name_en": "IL",
+    "stock_code": "307180",
+    "disclosure_date": "2026-11-03",
+    "disclosure_time_kst": "16:53",
+    "is_amendment": false,
+    "is_voluntary": false,
+    "is_confidential": false,
+    "dart_viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103900613",
+    "conversion_details": {
+      "cumulative_shares": 1672239,
+      "total_shares_outstanding": 36915676,
+      "pct_of_outstanding": 4.53,
+      "claims": [
+        {
+          "claim_date": "2026-11-03",
+          "series": "7",
+          "claim_amount": 4500000000,
+          "conversion_price_krw": 2691,
+          "shares_issued": 1672239,
+          "listing_date": "2026-11-17"
+        }
+      ],
+      "balances": [
+        {
+          "series": "6",
+          "currency": "KRW",
+          "original_face_value": 7500000000,
+          "remaining_face_value": 420000000,
+          "conversion_price_krw": 3397,
+          "convertible_shares": 123638
+        },
+        {
+          "series": "7",
+          "currency": "KRW",
+          "original_face_value": 9000000000,
+          "remaining_face_value": null,
+          "conversion_price_krw": 2691,
+          "convertible_shares": 1672239
+        },
+        {
+          "series": "8",
+          "currency": "KRW",
+          "original_face_value": 17200000000,
+          "remaining_face_value": 17200000000,
+          "conversion_price_krw": 8467,
+          "convertible_shares": 2031416
+        },
+        {
+          "series": "9",
+          "currency": "KRW",
+          "original_face_value": 7800000000,
+          "remaining_face_value": 7800000000,
+          "conversion_price_krw": 8467,
+          "convertible_shares": 921223
+        }
+      ]
+    },
+    "amendment_details": null,
+    "quality_flags": []
+  },
+  {
+    "rcept_no": "20261102900527",
+    "event_type": "CB_EARLY_REDEMPTION",
+    "market": "KOSDAQ",
+    "company_name_en": "Creas F&C",
+    "stock_code": "110790",
+    "disclosure_date": "2026-11-02",
+    "disclosure_time_kst": "15:25",
+    "is_amendment": false,
+    "is_voluntary": false,
+    "is_confidential": false,
+    "dart_viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102900527",
+    "redemptions": [
+      {
+        "series": "5",
+        "currency": "KRW",
+        "acquisition_amount": 1925209800,
+        "acquired_face_value": 1800000000,
+        "remaining_face_value": 0,
+        "conversion_price_krw": 5509,
+        "issue_date": "2024-07-31",
+        "maturity_date": "2029-07-31",
+        "acquisition_date": "2026-11-02",
+        "acquisition_reason_en": "Acquisition before maturity due to the exercise of early redemption right (Put Option) by bondholders",
+        "disposal_plan_en": "Cancellation of registered bonds through Korea Securities Depository"
+      }
+    ],
+    "amendment_details": null,
+    "quality_flags": []
+  },
+  {
+    "rcept_no": "20261104800706",
+    "event_type": "SUPPLY_CONTRACT_TERMINATION",
+    "market": "KOSPI",
+    "company_name_en": "HANDS CORPORATION",
+    "stock_code": "143210",
+    "disclosure_date": "2026-11-04",
+    "disclosure_time_kst": "17:41",
+    "is_amendment": false,
+    "is_voluntary": false,
+    "is_confidential": false,
+    "dart_viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104800706",
+    "termination_details": {
+      "terminated_amount_krw": 488191531662,
+      "revenue_ratio_pct": 65.1,
+      "counterparty_en": "Hyundai Motor Company",
+      "contract_item_en": "Automotive Aluminum Wheel Supply Contract",
+      "contract_start_date": "2026-07-01",
+      "contract_end_date": "2034-12-01",
+      "termination_date": "2026-11-04",
+      "termination_reason_en": "Notice of contract termination from the counterparty",
+      "original_disclosure_date": "2024-05-03",
+      "original_rcept_no": "20240503800195"
+    },
+    "amendment_details": null,
+    "quality_flags": []
+  }
+]
