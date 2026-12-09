@@ -75,7 +75,7 @@
     <tr><td>CB conversion</td><td>전환청구권행사</td><td>Shares issued, % of outstanding, unconverted balance per series</td></tr>
     <tr><td>CB early redemption</td><td>전환사채 만기전 사채취득</td><td>Face value bought back, remaining balance, cancel or resell</td></tr>
   </table>
-  <p>Every record has the 6-digit KRX ticker, the DART receipt number, the receipt time in Korea time (before or after the 15:30 close), the details of any correction, and quality flags.</p>
+  <p>Records also carry the 6-digit KRX ticker, the DART receipt number, the details of any correction, and quality flags. The receipt time, <code>disclosure_time_kst</code>, is HH:MM KST (null if not available).</p>
 
   <h2>Example: a KOSDAQ chip-equipment order</h2>
 <pre>{
