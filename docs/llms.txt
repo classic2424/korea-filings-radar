@@ -1,6 +1,6 @@
 # Korea Filings Radar
 
-> Event-level English fields from Korean stock exchange (KRX) filings on DART, checked against the filing's own tables: supply contracts of KOSPI and KOSDAQ companies (amount in KRW, % of revenue, counterparty, contract item, period) and convertible-bond events (conversion price and convertible shares before/after a refixing, conversions, early redemptions). Every record has the 6-digit ticker and the DART receipt number. Live feed covers the last 90 days; $0.15 per filing on Apify.
+> Event-level English fields from Korean stock exchange (KRX) filings on DART, checked against the filing's own tables: supply contracts of KOSPI and KOSDAQ companies (amount in KRW, % of revenue, counterparty, contract item, period) and convertible-bond events (conversion price and convertible shares before/after a refixing, conversions, early redemptions). Every record has the 6-digit ticker and the DART receipt number. Hosted remote MCP: no install, no DART key. Live feed covers the last 90 days; $0.15 per filing, billed to your Apify account.
 
 Most DART tools return a list of filings (title, date, link) or the raw Korean document. This one reads the numbers inside the filing's body tables and returns them as typed fields, with each number checked in code against the source.
 

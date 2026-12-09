@@ -1,6 +1,6 @@
 # Korea Filings Radar
 
-**Verified, event-level English fields from Korean stock exchange (KRX) filings on DART, not just a list of filings: the contract amount, % of revenue, counterparty and contract item of KOSPI and KOSDAQ supply contracts, and the conversion price and share count before/after each convertible-bond refixing, read from the filing's own tables and checked against them in code.**
+**Verified, event-level English fields from Korean stock exchange (KRX) filings on DART, not just a list of filings: the contract amount, % of revenue, counterparty and contract item of KOSPI and KOSDAQ supply contracts, and the conversion price and share count before/after each convertible-bond refixing, read from the filing's own tables and checked against them in code.** Hosted remote MCP: no install, no DART key; runs are billed to your Apify account at $0.15 per filing.
 
 Korean listed companies must disclose every large order and every change to their convertible bonds. The filings are in Korean, and the numbers sit inside body tables that the English DART portal does not translate. Korea Filings Radar reads those tables every day and returns clean English JSON, with every number checked against the source.
 
