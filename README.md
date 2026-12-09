@@ -1,6 +1,6 @@
 # Korea Filings Radar
 
-**Verified English data from Korean stock exchange (KRX) filings: supply contracts of KOSPI and KOSDAQ companies, and convertible-bond dilution events, extracted from the official DART / OpenDART disclosure tables.**
+**Verified, event-level English fields from Korean stock exchange (KRX) filings on DART, not just a list of filings: the contract amount, % of revenue, counterparty and contract item of KOSPI and KOSDAQ supply contracts, and the conversion price and share count before/after each convertible-bond refixing, read from the filing's own tables and checked against them in code.**
 
 Korean listed companies must disclose every large order and every change to their convertible bonds. The filings are in Korean, and the numbers sit inside body tables that the English DART portal does not translate. Korea Filings Radar reads those tables every day and returns clean English JSON, with every number checked against the source.
 
@@ -21,6 +21,7 @@ This is raw disclosure data from the companies' own filings, not a forecast or a
 | **AI agents (Claude, Cursor, any MCP client)** | `https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart` ([Glama](https://glama.ai/mcp/connectors/io.github.classic2424/korea-filings-radar), official MCP Registry: `io.github.classic2424/korea-filings-radar`) |
 | **Free daily digest** | Telegram: [t.me/korea_filings_radar](https://t.me/korea_filings_radar) (weekdays, after the Korean close) |
 | **2020–2026 history** | In preparation. Open an issue to be notified. |
+| **Plain-text summary for AI agents** | [`llms.txt`](https://classic2424.github.io/korea-filings-radar/llms.txt) |
 | **Samples** | [`samples/sample_records.json`](samples/sample_records.json): one real record per event type |
 
 ### Use from an AI agent (MCP)

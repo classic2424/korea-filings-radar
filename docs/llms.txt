@@ -1,0 +1,93 @@
+# Korea Filings Radar
+
+> Event-level English fields from Korean stock exchange (KRX) filings on DART, checked against the filing's own tables: supply contracts of KOSPI and KOSDAQ companies (amount in KRW, % of revenue, counterparty, contract item, period) and convertible-bond events (conversion price and convertible shares before/after a refixing, conversions, early redemptions). Every record has the 6-digit ticker, the DART receipt number and the receipt time in Korea time (KST). Live feed covers the last 90 days; $0.15 per filing on Apify.
+
+Most DART tools return a list of filings (title, date, link) or the raw Korean document. This one reads the numbers inside the filing's body tables and returns them as typed fields, with each number checked in code against the source.
+
+## Use it from an AI agent (MCP)
+
+- MCP server (streamable HTTP): `https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart`
+- Claude Code: `claude mcp add korea-filings "https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart" -t http`
+- Official MCP Registry name: `io.github.classic2424/korea-filings-radar`
+- Runs are billed to the connected Apify account ($0.15 per delivered filing). No DART API key needed.
+- REST alternative (no MCP): `POST https://api.apify.com/v2/acts/kr-data-labs~korea-stock-market-filings-scraper-kospi-kosdaq-opendart/run-sync-get-dataset-items` with an Apify API token and the JSON input below.
+
+## Input
+
+- `days_back` (integer, 1–90, default 1): how many days of DART filings to scan. 1 = yesterday and today.
+- `event_types` (array, default `["SUPPLY_CONTRACT", "CB_REFIXING"]`): any of `SUPPLY_CONTRACT`, `CB_REFIXING`, `SUPPLY_CONTRACT_TERMINATION`, `CB_EARLY_REDEMPTION`, `CB_CONVERSION`.
+- `max_items` (integer, optional): cap on filings delivered. Use 10 for a cheap test.
+- `only_new` (boolean, default false): skip filings already delivered in earlier runs of the same account. Turn on for scheduled runs.
+- `include_amendments` (boolean, default true): also deliver correction filings (기재정정), charged as separate records.
+
+Example: `{"days_back": 7, "event_types": ["SUPPLY_CONTRACT"], "max_items": 10}`
+
+## Event types and key fields
+
+- `SUPPLY_CONTRACT` (단일판매·공급계약체결): `contract_amount_krw`, `revenue_ratio_pct`, `recent_revenue_krw`, counterparty, contract item, contract period, confidentiality deferral date.
+- `SUPPLY_CONTRACT_TERMINATION` (단일판매·공급계약해지): terminated amount, % of revenue, reason, link to the original contract filing.
+- `CB_REFIXING` (전환가액의조정): per bond series, conversion price and convertible shares before/after.
+- `CB_CONVERSION` (전환청구권행사): shares issued, % of shares outstanding, unconverted balance per series.
+- `CB_EARLY_REDEMPTION` (전환사채 만기전 사채취득): face value bought back, amount paid, remaining face value, call/put reason, cancel or resell.
+
+Every record also carries `stock_code` (6-digit KRX ticker), `rcept_no` (DART receipt number), `market`, `disclosure_date`, `disclosure_time_kst`, `is_amendment`, `amendment_details` (reason and before/after values of a correction, linked to the amended filing), `quality_flags` and `dart_viewer_url`.
+
+## How the numbers are checked
+
+- Only the filing's original document from OpenDART (Financial Supervisory Service, Korea) is read. The model sees its tables and never browses the web.
+- A number that does not literally appear in the filing is returned as `null`, never estimated.
+- Units (원, 천원, 백만원, 억원) are converted to whole KRW in code, not by the model.
+- Contract amount ÷ revenue must reproduce the ratio printed in the filing; unit slips and wrong cells are caught.
+- When a company's own figures contradict each other, values stay as printed and `quality_flags` says what does not add up.
+- Company names, counterparties and contract items are machine translations. Use `stock_code` and `rcept_no` as identifiers.
+
+## Sample record
+
+A KOSDAQ semiconductor-equipment maker's order from SK hynix, filed during Korean trading hours:
+
+```json
+{
+  "rcept_no": "20261112900396",
+  "event_type": "SUPPLY_CONTRACT",
+  "market": "KOSDAQ",
+  "company_name_en": "TES",
+  "stock_code": "095610",
+  "disclosure_date": "2026-11-12",
+  "disclosure_time_kst": "13:40",
+  "is_amendment": false,
+  "is_voluntary": false,
+  "is_confidential": false,
+  "dart_viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112900396",
+  "contract_details": {
+    "contract_amount_krw": 48080000000,
+    "revenue_ratio_pct": 13.69,
+    "counterparty_en": "SK Hynix",
+    "contract_item_en": "Semiconductor manufacturing equipment",
+    "contract_start_date": "2026-11-11",
+    "contract_end_date": "2027-10-04",
+    "deferral_end_date": null,
+    "recent_revenue_krw": 351115732341
+  },
+  "amendment_details": null,
+  "quality_flags": []
+}
+```
+
+## Coverage
+
+- Live feed: filings received on DART in the last 90 days (`days_back` up to 90), KOSPI and KOSDAQ, the five event types above.
+- 2020–2026 history: in preparation, not available through the live feed. Open a GitHub issue to be notified.
+- Raw disclosure data from the companies' own filings. Not a forecast, rating or investment advice.
+
+## Links
+
+- [Apify Actor (live feed)](https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart): run it, input form, pricing
+- [Quick test: 10 recent filings, max $1.50](https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart/examples/latest-10-korean-filings-quick-test)
+- [Sample records, one per event type](https://github.com/classic2424/korea-filings-radar/blob/main/samples/sample_records.json)
+- [README](https://github.com/classic2424/korea-filings-radar)
+- [Glama MCP connector](https://glama.ai/mcp/connectors/io.github.classic2424/korea-filings-radar)
+- [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.classic2424/korea-filings-radar)
+
+## Optional
+
+- [Free daily digest on Telegram](https://t.me/korea_filings_radar): weekdays, after the Korean close
