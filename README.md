@@ -26,11 +26,68 @@ This is raw disclosure data from the companies' own filings, not a forecast or a
 
 ### Use from an AI agent (MCP)
 
+Server URL (streamable HTTP): `https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart`
+
+There are two ways to authorize. Runs are billed to the Apify account you connect.
+
+- **OAuth (no token in any file):** add the URL alone. On first connection your browser opens so you can sign in to Apify and approve access.
+- **Apify API token:** send it as `Authorization: Bearer <APIFY_TOKEN>`. [Create a token](https://console.apify.com/settings/integrations) and keep it out of repositories; it works like a password.
+
+**Claude Code**
+
 ```bash
 claude mcp add korea-filings "https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart" -t http
 ```
 
-The agent can then ask, for example, for this week's Korean semiconductor-equipment orders or for KOSDAQ CB refixings, and it receives the records below. Runs are billed to the connected Apify account.
+Then run `/mcp` in Claude Code and sign in to Apify (OAuth).
+
+**Claude Desktop**
+
+- OAuth: add a custom connector with the server URL above. Your browser opens to sign in to Apify.
+- Token: `claude_desktop_config.json` accepts only local (command) servers, so this runs Apify's own MCP server locally with `npx` (needs Node.js):
+
+```json
+{
+  "mcpServers": {
+    "korea-filings": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart"],
+      "env": { "APIFY_TOKEN": "<APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+**Cursor** (`.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` for all projects)
+
+OAuth:
+
+```json
+{
+  "mcpServers": {
+    "korea-filings": {
+      "url": "https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart"
+    }
+  }
+}
+```
+
+Token:
+
+```json
+{
+  "mcpServers": {
+    "korea-filings": {
+      "url": "https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart",
+      "headers": { "Authorization": "Bearer <APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+If the project's `.cursor/mcp.json` is committed to git, use the OAuth form or put the token version in `~/.cursor/mcp.json` instead.
+
+The agent can then ask, for example, for this week's Korean semiconductor-equipment orders or for KOSDAQ CB refixings, and it receives the records below.
 
 ---
 

@@ -8,6 +8,9 @@ Most DART tools return a list of filings (title, date, link) or the raw Korean d
 
 - MCP server (streamable HTTP): `https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart`
 - Claude Code: `claude mcp add korea-filings "https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart" -t http`
+- Authorization: OAuth (add the URL alone; the browser opens to sign in to Apify) or an Apify API token as `Authorization: Bearer <APIFY_TOKEN>`.
+- Cursor (`.cursor/mcp.json` or `~/.cursor/mcp.json`): `{"mcpServers": {"korea-filings": {"url": "https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart"}}}` for OAuth; add `"headers": {"Authorization": "Bearer <APIFY_TOKEN>"}` for a token.
+- Claude Desktop: OAuth via a custom connector with the URL. For `claude_desktop_config.json` (local command servers only, needs Node.js): `{"mcpServers": {"korea-filings": {"command": "npx", "args": ["-y", "@apify/actors-mcp-server", "--tools", "kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart"], "env": {"APIFY_TOKEN": "<APIFY_TOKEN>"}}}}`
 - Official MCP Registry name: `io.github.classic2424/korea-filings-radar`
 - Runs are billed to the connected Apify account ($0.15 per delivered filing). No DART API key needed.
 - REST alternative (no MCP): `POST https://api.apify.com/v2/acts/kr-data-labs~korea-stock-market-filings-scraper-kospi-kosdaq-opendart/run-sync-get-dataset-items` with an Apify API token and the JSON input below.
