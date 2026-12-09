@@ -6,7 +6,7 @@ Korean listed companies must disclose every large order and every change to thei
 
 - **Supply-chain order visibility:** large orders won by Korean semiconductor-equipment, power-grid, defense, shipbuilding and battery suppliers, with order size in KRW and as a share of the supplier's revenue.
 - **Convertible-bond (CB) dilution and overhang:** KOSDAQ CB conversion-price refixings, conversions and early redemptions, per bond series.
-- **Point-in-time history:** receipt time (KST) of each filing and the before/after figures of every correction.
+- **Point-in-time history:** the before/after figures of every correction.
 
 This is raw disclosure data from the companies' own filings, not a forecast or a rating.
 
@@ -44,7 +44,7 @@ The agent can then ask, for example, for this week's Korean semiconductor-equipm
 | `CB_CONVERSION` | 전환청구권행사 (conversion exercised) | Shares issued, % of shares outstanding, unconverted balance per series |
 | `CB_EARLY_REDEMPTION` | 전환사채 만기전 사채취득 (CB bought back before maturity) | Face value bought back, amount paid, remaining face value, call/put reason, cancel or resell |
 
-Every record also carries `stock_code` (6-digit KRX ticker), `rcept_no` (DART receipt number), `disclosure_time_kst`, `amendment_details` and `quality_flags`.
+Every record also carries `stock_code` (6-digit KRX ticker), `rcept_no` (DART receipt number), `disclosure_time_kst`, `amendment_details` and `quality_flags`. `disclosure_time_kst` is the receipt time, HH:MM KST (null if not available).
 
 ## Sample record
 

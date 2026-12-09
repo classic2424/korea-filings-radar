@@ -1,6 +1,6 @@
 # Korea Filings Radar
 
-> Event-level English fields from Korean stock exchange (KRX) filings on DART, checked against the filing's own tables: supply contracts of KOSPI and KOSDAQ companies (amount in KRW, % of revenue, counterparty, contract item, period) and convertible-bond events (conversion price and convertible shares before/after a refixing, conversions, early redemptions). Every record has the 6-digit ticker, the DART receipt number and the receipt time in Korea time (KST). Live feed covers the last 90 days; $0.15 per filing on Apify.
+> Event-level English fields from Korean stock exchange (KRX) filings on DART, checked against the filing's own tables: supply contracts of KOSPI and KOSDAQ companies (amount in KRW, % of revenue, counterparty, contract item, period) and convertible-bond events (conversion price and convertible shares before/after a refixing, conversions, early redemptions). Every record has the 6-digit ticker and the DART receipt number. Live feed covers the last 90 days; $0.15 per filing on Apify.
 
 Most DART tools return a list of filings (title, date, link) or the raw Korean document. This one reads the numbers inside the filing's body tables and returns them as typed fields, with each number checked in code against the source.
 
@@ -30,7 +30,7 @@ Example: `{"days_back": 7, "event_types": ["SUPPLY_CONTRACT"], "max_items": 10}`
 - `CB_CONVERSION` (전환청구권행사): shares issued, % of shares outstanding, unconverted balance per series.
 - `CB_EARLY_REDEMPTION` (전환사채 만기전 사채취득): face value bought back, amount paid, remaining face value, call/put reason, cancel or resell.
 
-Every record also carries `stock_code` (6-digit KRX ticker), `rcept_no` (DART receipt number), `market`, `disclosure_date`, `disclosure_time_kst`, `is_amendment`, `amendment_details` (reason and before/after values of a correction, linked to the amended filing), `quality_flags` and `dart_viewer_url`.
+Every record also carries `stock_code` (6-digit KRX ticker), `rcept_no` (DART receipt number), `market`, `disclosure_date`, `disclosure_time_kst`, `is_amendment`, `amendment_details` (reason and before/after values of a correction, linked to the amended filing), `quality_flags` and `dart_viewer_url`. `disclosure_time_kst` is the receipt time, HH:MM KST (null if not available).
 
 ## How the numbers are checked
 
