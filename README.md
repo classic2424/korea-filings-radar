@@ -18,7 +18,7 @@ This is raw disclosure data from the companies' own filings, not a forecast or a
 | :--- | :--- |
 | **Live feed (pay per filing, $0.15)** | [Apify Actor: Korea Stock Market Filings Scraper](https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart) |
 | **Try 10 recent filings (max $1.50)** | [Quick-test task](https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart/examples/latest-10-korean-filings-quick-test) |
-| **AI agents (Claude, Cursor, any MCP client)** | `https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart` ([Glama](https://glama.ai/mcp/connectors/io.github.classic2424/korea-filings-radar), official MCP Registry: `io.github.classic2424/korea-filings-radar`) |
+| **AI agents (Claude, Cursor, any MCP client)** | `https://mcp.apify.com/?tools=kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart` ([Glama](https://glama.ai/mcp/connectors/io.github.classic2424/korea-filings-radar), official MCP Registry: `io.github.classic2424/korea-filings-radar`) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/classic2424/korea-filings-radar) |
 | **Free daily digest** | Telegram: [t.me/korea_filings_radar](https://t.me/korea_filings_radar) (weekdays, after the Korean close) |
 | **2020–2026 history** | In preparation. Open an issue to be notified. |
 | **Plain-text summary for AI agents** | [`llms.txt`](https://classic2424.github.io/korea-filings-radar/llms.txt) |
