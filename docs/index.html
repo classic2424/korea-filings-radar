@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korea Filings Radar: Korean stock filings (KOSPI, KOSDAQ, DART) in English</title>
-<meta name="description" content="Verified English JSON from Korean KRX filings: supply contracts of KOSPI and KOSDAQ companies for semiconductor-equipment, power-grid and defense supply-chain order visibility, plus convertible-bond refixing and dilution events.">
+<title>Korea Filings Radar: verified event data from Korean stock filings (KOSPI, KOSDAQ, DART)</title>
+<meta name="description" content="Event-level fields from Korean KRX filings on DART, read from the filings' own tables and checked in code: KOSPI and KOSDAQ supply contracts (amount, % of revenue, counterparty) and convertible-bond refixings per bond series, as English JSON.">
 <meta name="google-site-verification" content="IANKDTY33a-nFtah4F7lGM4tR3ymeFh6VVccge6Va2Y" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://classic2424.github.io/korea-filings-radar/llms.txt">
 <link rel="canonical" href="https://classic2424.github.io/korea-filings-radar/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Korea Filings Radar: Korean stock filings in English">
-<meta property="og:description" content="Supply contracts and convertible-bond dilution events from Korean DART filings, as verified English JSON.">
+<meta property="og:title" content="Korea Filings Radar: verified event data from Korean stock filings">
+<meta property="og:description" content="Supply contracts and convertible-bond refixings from Korean DART filings, as event-level fields checked against the source tables.">
 <meta property="og:url" content="https://classic2424.github.io/korea-filings-radar/">
 <script type="application/ld+json">
 {
@@ -54,8 +54,8 @@
 </head>
 <body>
 <main>
-  <h1>Korean stock filings, in English, verified</h1>
-  <p class="lead">Korea Filings Radar turns Korean exchange (KRX) disclosures into clean English JSON: large supply contracts of KOSPI and KOSDAQ companies, and convertible-bond dilution events. The numbers come from the filings' own tables on DART and are checked against them.</p>
+  <h1>Verified event data from Korean stock filings</h1>
+  <p class="lead">Not a list of filings, and not a translation. Korea Filings Radar reads the body tables of Korean exchange (KRX) disclosures on DART and returns typed, event-level fields: the amount, % of revenue, counterparty and item of KOSPI and KOSDAQ supply contracts, and the conversion price and share count before/after each convertible-bond refixing, per bond series. Each number is checked in code against the filing.</p>
   <div class="cta">
     <a class="primary" href="https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart/examples/latest-10-korean-filings-quick-test">Try 10 recent filings (max $1.50)</a>
     <a href="https://apify.com/kr-data-labs/korea-stock-market-filings-scraper-kospi-kosdaq-opendart">Live feed on Apify</a>
@@ -64,7 +64,8 @@
   </div>
 
   <h2>Why it exists</h2>
-  <p>Korean listed companies must disclose every large order and every change to their convertible bonds. The filings are in Korean, and the figures that matter (order size, share of revenue, counterparty, the new conversion price) sit in body tables the English DART portal does not translate. Many of these companies are KOSDAQ suppliers to global semiconductor, power-grid, defense and shipbuilding programs.</p>
+  <p>Many KOSDAQ and KOSPI companies are suppliers to global semiconductor, power-grid, defense and shipbuilding programs, and many KOSDAQ small caps carry convertible-bond overhang. They must disclose every large order and every change to their convertible bonds, but the figures that matter (order size, share of revenue, counterparty, a bond series' new conversion price and share count, what a correction changed) sit in Korean body tables, in units that vary from filing to filing (원, 천원, 백만원, 억원).</p>
+  <p>Most DART tools return the filing list (title, date, link) or the raw document. Korea Filings Radar returns the numbers inside it as fields you can filter, join and backtest, with each one checked against the source.</p>
 
   <h2>What you get</h2>
   <table>
@@ -94,7 +95,25 @@
   },
   "quality_flags": []
 }</pre>
-  <p>More real records: <a href="https://github.com/classic2424/korea-filings-radar/blob/main/samples/sample_records.json">sample_records.json</a>.</p>
+  <h2>Example: a KOSDAQ convertible-bond refixing</h2>
+<pre>{
+  "event_type": "CB_REFIXING",
+  "market": "KOSDAQ",
+  "company_name_en": "LSK i-Robot",
+  "stock_code": "091970",
+  "disclosure_date": "2026-11-02",
+  "disclosure_time_kst": "16:21",
+  "adjustments": [{
+    "series": "10",
+    "before_price_krw": 3535,
+    "after_price_krw": 2988,
+    "before_shares": 848656,
+    "after_shares": 1004016,
+    "refixing_reason_en": "Adjustment of conversion price due to market price fluctuation"
+  }],
+  "quality_flags": []
+}</pre>
+  <p>Correction filings carry <code>amendment_details</code>: the reason, the before/after value of each changed item, and the receipt number of the filing they amend. More real records: <a href="https://github.com/classic2424/korea-filings-radar/blob/main/samples/sample_records.json">sample_records.json</a>.</p>
 
   <h2>How the data is checked</h2>
   <ul>
@@ -103,6 +122,12 @@
     <li>Units are converted in code, and amount divided by revenue must reproduce the printed ratio.</li>
     <li>When a company's own figures contradict each other, the values stay as printed and a quality flag says what does not add up.</li>
     <li>Corrections, more than half of all supply-contract filings, are linked to the filings they amend, with before/after values.</li>
+  </ul>
+
+  <h2>Access and price</h2>
+  <ul>
+    <li><strong>Live feed:</strong> filings from the last 90 days, $0.15 per delivered filing, billed to your Apify account. A 10-filing test costs at most $1.50.</li>
+    <li><strong>No setup:</strong> hosted remote MCP over streamable HTTP. No install, no DART API key, no HTML parsing or correction matching on your side.</li>
   </ul>
 
   <h2>Ways to use it</h2>

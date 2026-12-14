@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.classic2424/korea-filings-radar",
-  "title": "Korea Filings Radar: KOSPI & KOSDAQ DART filings in English",
-  "description": "Verified English event fields from Korean DART filings: KOSPI/KOSDAQ supply contracts, CB refixings",
+  "title": "Korea Filings Radar: verified event data from KOSPI & KOSDAQ DART filings",
+  "description": "Verified event fields from Korean DART filings: KOSPI/KOSDAQ supply contracts and CB refixings",
   "repository": {
     "url": "https://github.com/classic2424/korea-filings-radar",
     "source": "github"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://classic2424.github.io/korea-filings-radar/",
   "remotes": [
     {
